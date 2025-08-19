@@ -1,0 +1,19 @@
+meta {
+  name: Get post with comments
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://127.0.0.1:8000/post/0
+  body: none
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+settings {
+  encodeUrl: true
+}

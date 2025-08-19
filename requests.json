@@ -1,0 +1,75 @@
+{
+  "version": "1",
+  "type": "collection",
+  "name": "FastAPI Test",
+  "items": [
+    {
+      "type": "http-request",
+      "name": "Send a new post",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "type": "json",
+          "json": {
+            "body": "This is my first post"
+          }
+        }
+      }
+    },
+    {
+      "type": "http-request",
+      "name": "Post a comment on an existing post",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/comment",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "type": "json",
+          "json": {
+            "body": "This is my comment",
+            "post_id": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "http-request",
+      "name": "Get list of posts",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" }
+        ]
+      }
+    },
+    {
+      "type": "http-request",
+      "name": "Get comments in a post",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/post/0/comment",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" }
+        ]
+      }
+    },
+    {
+      "type": "http-request",
+      "name": "Get post with comments",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/post/0",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Send a new post
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:8000/post
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "body": "This is my first post"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
